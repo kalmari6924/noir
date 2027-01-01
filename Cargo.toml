@@ -1,0 +1,67 @@
+[workspace]
+resolver = "3"
+members = [
+    ".",
+    "crates/noir-core",
+    "crates/noir-gpu",
+    "crates/noir-gpu-reflex",
+    "crates/noir-input-xkb",
+    "crates/noir-macros",
+    "crates/noir-session-seatd",
+    "crates/noir-wayland",
+]
+
+[workspace.package]
+version = "0.2.0"
+edition = "2024"
+rust-version = "1.100"
+
+[workspace.dependencies]
+ash = { version = "0.28", package = "jay-ash", default-features = false, features = ["debug", "linked", "std"] }
+bitflags = { version = "2.13.2", default-features = false }
+bytemuck = { version = "1.25.2", default-features = false, features = ["derive"] }
+ffmpeg-next = { version = "9.1.0", default-features = false, features = ["codec", "device", "filter", "format", "postprocessing", "software-resampling", "software-scaling"] }
+glam = { version = "0.34.3", default-features = false, features = ["bytemuck", "std"] }
+image = { version = "0.25.10", default-features = false, features = ["png"] }
+libloading = { version = "0.9.1", default-features = false }
+libspa = { version = "0.10.1", default-features = false }
+naga = { version = "31.0.1", default-features = false, features = ["spv-out", "wgsl-in"] }
+pipewire = { version = "0.10.1", default-features = false, features = ["v0_3_34"] }
+rustix = { version = "1.1.6", default-features = false, features = ["event", "fs", "mm", "net", "param", "process", "std", "time"] }
+serde = { version = "1.0.229", default-features = false, features = ["derive", "std"] }
+swash = { version = "0.2", default-features = false, features = ["render", "scale", "std"] }
+time = { version = "0.3.55", default-features = false, features = ["formatting", "local-offset", "macros"] }
+tokio = { version = "1.54.1", default-features = false, features = ["rt-multi-thread"] }
+toml = { version = "1.2.1", default-features = false, features = ["display", "parse", "serde", "std"] }
+tracing = { version = "0.1.44", default-features = false, features = ["std"] }
+tracing-subscriber = { version = "0.3.23", default-features = false, features = ["ansi", "env-filter"] }
+zbus = { version = "6.3.0", default-features = false, features = ["service", "tokio"] }
+
+[package]
+name = "noir"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+noir-core = { path = "crates/noir-core" }
+noir-gpu = { path = "crates/noir-gpu" }
+noir-input-xkb = { path = "crates/noir-input-xkb" }
+noir-session-seatd = { path = "crates/noir-session-seatd" }
+noir-wayland = { path = "crates/noir-wayland" }
+
+bytemuck.workspace = true
+ffmpeg-next.workspace = true
+glam.workspace = true
+image.workspace = true
+libloading.workspace = true
+libspa.workspace = true
+pipewire.workspace = true
+rustix.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+zbus.workspace = true
+
+[lints.cargo]
+unused_dependencies = "warn"

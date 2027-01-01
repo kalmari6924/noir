@@ -1,0 +1,10 @@
+[package]
+name = "noir-session-seatd"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+noir-macros = { path = "../noir-macros" }
+
+rustix.workspace = true

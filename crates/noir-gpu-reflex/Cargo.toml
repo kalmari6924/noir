@@ -1,0 +1,11 @@
+[package]
+name = "noir-gpu-reflex"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+noir-core = { path = "../noir-core" }
+
+ash.workspace = true
+tracing.workspace = true

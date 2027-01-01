@@ -1,0 +1,17 @@
+[package]
+name = "noir-gpu"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+noir-core = { path = "../noir-core" }
+noir-gpu-reflex = { path = "../noir-gpu-reflex" }
+noir-wayland = { path = "../noir-wayland" }
+
+ash.workspace = true
+bitflags.workspace = true
+bytemuck.workspace = true
+naga.workspace = true
+rustix.workspace = true
+tracing.workspace = true

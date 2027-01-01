@@ -1,0 +1,14 @@
+[package]
+name = "noir-wayland"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+noir-core = { path = "../noir-core" }
+noir-input-xkb = { path = "../noir-input-xkb" }
+noir-macros = { path = "../noir-macros" }
+
+glam.workspace = true
+rustix.workspace = true
+tracing.workspace = true

@@ -1,0 +1,64 @@
+# noir 0.2 — Diegetic Vulkan 1.4 Wayland Compositor configuration
+# Copy to ~/.config/noir/noir.toml (hot-reloaded automatically or edited live via Alt+S).
+
+theme = "light" # "light" (Section 5 gallery slate) | "dark" (Noir obsidian)
+
+[display]
+# width = 1920
+# height = 1080
+# refresh_hz = 144
+present_mode = "fifo_latest_ready" # fifo_latest_ready | fifo | fifo_relaxed | mailbox | immediate
+reflex = "on"                      # off | on | boost (VK_NV_low_latency2 on RTX 2060+)
+vrr_enabled = true
+show_telemetry = true
+show_damage_overlay = false
+incremental_present = true
+background_fps = 30
+
+[motion]
+tilt_enabled = true
+max_pitch = 0.14
+max_yaw = 0.18
+spring_stiffness = 190.0
+drag_tilt_scale = 0.00032
+unfocused_tilt_scale = 0.0
+corner_radius = 14.0
+border_thickness = 2.0
+default_window_width = 1120.0
+default_window_height = 720.0
+cursor_size = 16.0
+
+[capture]
+fps = 60
+bitrate_mbps = 24
+replay_seconds = 30
+prefer_nvenc = true
+# Defaults use XDG user-dirs.dirs (~/Pictures/Screenshots, ~/Videos/Recordings, ~/Videos/Replays)
+# output_screenshots = "~/Pictures/Screenshots"
+# output_videos = "~/Videos"
+
+[xwayland]
+enabled = true
+binary = "xwayland-satellite"
+
+# Wayfire-style window rules: force apps onto a layer or pinned screen region.
+[[window_rules]]
+match_app_id = "discord"
+layer = "normal"
+
+[[window_rules]]
+match_title = "Picture-in-Picture"
+layer = "overlay"
+region = [1480, 760, 400, 225]
+input_passthrough = false
+
+# Client global shortcuts (hyprland_global_shortcuts_v1 — Discord, Phoenix overlay, etc.)
+[[shortcuts]]
+app_id = "discord"
+id = "mute"
+keys = "Ctrl+Shift+M"
+
+[[shortcuts]]
+app_id = "phoenix"
+id = "overlay"
+keys = "Alt+O"

@@ -1,0 +1,15 @@
+[package]
+name = "noir-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+noir-macros = { path = "../noir-macros" }
+
+rustix.workspace = true
+serde.workspace = true
+swash.workspace = true
+time.workspace = true
+toml.workspace = true
+tracing.workspace = true
